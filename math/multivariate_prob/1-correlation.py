@@ -1,29 +1,25 @@
 #!/usr/bin/env python3
-"""Calculate the mean and covariance of a dataset."""
+"""Calculate the correlation matrix from a covariance matrix."""
 
 import numpy as np
 
 
-def mean_cov(X):
-    """Calculate the mean and covariance of a dataset.
+def correlation(C):
+    """Calculate the correlation matrix.
 
     Args:
-        X: A 2D numpy.ndarray of shape (n, d).
+        C: A 2D square numpy.ndarray covariance matrix.
 
     Returns:
-        The mean array of shape (1, d) and covariance
-        matrix of shape (d, d).
+        A 2D square numpy.ndarray correlation matrix.
     """
-    if not isinstance(X, np.ndarray) or X.ndim != 2:
-        raise TypeError("X must be a 2D numpy.ndarray")
+    if not isinstance(C, np.ndarray):
+        raise TypeError("C must be a numpy.ndarray")
 
-    n, d = X.shape
+    if C.ndim != 2 or C.shape[0] != C.shape[1]:
+        raise ValueError("C must be a 2D square matrix")
 
-    if n < 2:
-        raise ValueError("X must contain multiple data points")
+    std = np.sqrt(np.diag(C))
+    corr = C / np.outer(std, std)
 
-    mean = np.mean(X, axis=0, keepdims=True)
-    centered = X - mean
-    cov = np.matmul(centered.T, centered) / (n - 1)
-
-    return mean, cov
+    return corr
