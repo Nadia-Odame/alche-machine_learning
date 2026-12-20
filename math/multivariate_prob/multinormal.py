@@ -26,7 +26,7 @@ class MultiNormal:
         centered = data - self.mean
         self.cov = np.matmul(centered, centered.T) / (n - 1)
 
-     def pdf(self, x):
+    def pdf(self, x):
         """Calculate the probability density at a given point.
 
         Args:
