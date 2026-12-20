@@ -26,7 +26,7 @@ class MultiNormal:
         centered = data - self.mean
         self.cov = np.matmul(centered, centered.T) / (n - 1)
 
-    def pdf(self, x):
+     def pdf(self, x):
         """Calculate the probability density at a given point.
 
         Args:
@@ -50,10 +50,9 @@ class MultiNormal:
         det = np.linalg.det(self.cov)
         inv = np.linalg.inv(self.cov)
 
-        exponent = -0.5 * np.matmul(
-            np.matmul(diff.T, inv), diff
-        )[0, 0]
+        coef = 1 / np.sqrt(((2 * np.pi) ** d) * det)
+        exponent = np.matmul(np.matmul(diff.T, inv), diff)
 
-        denominator = np.sqrt((2 * np.pi) ** d * det)
+        pdf = coef * np.exp(-0.5 * exponent)
 
-        return np.exp(exponent) / denominator
+        return pdf[0][0]
